@@ -1,28 +1,48 @@
-# Monitoramento-Reservatorio-Python
+# Atividade: Controle de Níveis de Água
+# Aluno: Diogo Henrique
+# Disciplina: Desenvolvimento de Sistemas I
 
-Este projeto foi desenvolvido como parte da atividade de Desenvolvimento de Sistemas I (Agenda 11). O objetivo é simular um sistema de controle de níveis de água de um reservatório, utilizando mensagens coloridas no terminal para facilitar a identificação visual de riscos.
+from colorama import Fore, Style, init
 
-## 📝 Descrição
-O sistema monitora cinco níveis de água, desde o crítico (muito baixo) até o alerta de transbordamento (muito alto). Para cada nível, o programa exibe uma mensagem específica com uma cor associada, utilizando a biblioteca `colorama`.
+# Inicializa o colorama (necessário para alguns terminais)
+init()
 
-## 🎯 Objetivo
-*   Aplicar conceitos de lógica de programação estruturada.
-*   Utilizar listas para organizar dados.
-*   Criar funções para modularizar o código.
-*   Trabalhar com bibliotecas externas (pip).
+def exibir_status_reservatorio(nivel):
+    """
+    Função que define a cor e a mensagem com base no nível informado.
+    """
+    # Lista com as situações e cores correspondentes
+    # Seguindo a tabela: Nível 1 (Vermelho) até Nível 5 (Azul)
+    niveis_config = [
+        {"situacao": "Muito baixo (crítico)", "cor": Fore.RED},    # Nível 1
+        {"situacao": "Baixo", "cor": Fore.YELLOW},               # Nível 2
+        {"situacao": "Médio", "cor": Fore.GREEN},                # Nível 3
+        {"situacao": "Alto", "cor": Fore.CYAN},                  # Nível 4
+        {"situacao": "Muito alto (alerta)", "cor": Fore.BLUE}     # Nível 5
+    ]
+    
+    # Ajusta o índice (nível 1 é índice 0 na lista)
+    indice = nivel - 1
+    
+    if 0 <= indice < len(niveis_config):
+        config = niveis_config[indice]
+        print(f"Nível {nivel}: {config['cor']}{config['situacao']}{Style.RESET_ALL}")
+    else:
+        print("Nível inválido!")
 
-## 🚀 Como executar
-1.  Certifique-se de ter o Python instalado.
-2.  Instale a biblioteca colorama via terminal:
-    ```bash
-    pip install colorama
-    ```
-3.  Execute o script:
-    ```bash
-    python DiogoHenrique_Ag11_DSI.py
-    ```
+# Simulação do sistema de monitoramento
+print("-" * 40)
+print("SISTEMA DE MONITORAMENTO DE RESERVATÓRIO")
+print("-" * 40)
 
-## 🛠️ Tecnologias Utilizadas
-*   **Python 3**
-*   **Colorama** (Biblioteca para cores no terminal)
-*   **Listas e Funções**
+# Lista de níveis para simular a leitura do sensor
+leituras_sensor = [1, 2, 3, 4, 5]
+
+# Percorre a lista de leituras e chama a função para exibir
+for leitura in leituras_sensor:
+    exibir_status_reservatorio(leitura)
+
+# Garante que o terminal volte ao normal no final
+print(Style.RESET_ALL)
+print("-" * 40)
+print("Simulação finalizada.")
